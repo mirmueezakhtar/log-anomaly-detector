@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "log-anomaly-detector"
+version = "1.0.0"
+description = "Learns normal traffic from web and SSH logs and flags unusual IPs with reasons"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Mir Mueez Akhtar" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["logs", "anomaly-detection", "isolation-forest", "security", "nginx"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+log-anomaly-detector = "log_anomaly_detector.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mirmueezakhtar/log-anomaly-detector"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.txt", "*.tsv", "*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
